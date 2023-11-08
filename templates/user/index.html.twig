@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Tables</title>
+    <title>Tables</title>
 
     <!-- Custom fonts for this template -->
     <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
@@ -329,7 +329,7 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Souelmi Thamer</span>
                                 <img class="img-profile rounded-circle"
                                     src="{{asset('img/undraw_profile.svg')}}">
                             </a>
@@ -384,13 +384,14 @@
                             <th>Cin</th>
                             <th>Nom</th>
                             <th>Prenom</th>
-                            <th>Mdp</th>
+                            
                             <th>Mail</th>
                             <th>Adresse</th>
                             <th>Numtel</th>
                             <th>Role</th>
                             <th>Image</th>
                             <th>Actions</th>
+                            <th>Modif</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -400,12 +401,14 @@
                             <td>{{ user.cin }}</td>
                             <td>{{ user.nom }}</td>
                             <td>{{ user.prenom }}</td>
-                            <td>{{ user.mdp }}</td>
+                            
                             <td>{{ user.mail }}</td>
                             <td>{{ user.adresse }}</td>
                             <td>{{ user.numtel }}</td>
                             <td>{{ user.role }}</td>
                             <td>{{ user.image }}</td>
+                            <td>{{ include('user/_delete_form.html.twig') }}</td>
+                            <td><a href="{{ path('app_user_edit', {'id': user.id}) }}">edit</a></td>
                             <td><!-- Add actions here --></td>
                         </tr>
                         {% endfor %}
