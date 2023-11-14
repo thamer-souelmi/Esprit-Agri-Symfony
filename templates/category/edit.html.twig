@@ -1,7 +1,9 @@
+{% extends 'categoryfront.html.twig' %}
+
 {% block title %}Edit Categorie
 {% endblock %}
 
-{% block contenu %}
+{% block body %}
 	<h1>Edit Category</h1>
 
 	{{ include('category/_form.html.twig', {'button_label': 'Update'}) }}
