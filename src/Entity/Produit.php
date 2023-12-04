@@ -2,83 +2,81 @@
 
 namespace App\Entity;
 
-use App\Repository\ProduitRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo ;
 
-use Symfony\Component\Validator\Constraints as Assert;
-#[ORM\Entity(repositoryClass: ProduitRepository::class)]
-#[ORM\Table(name: '`produit`')]
+/**
+ * Produit
+ *
+ * @ORM\Table(name="produit")
+ * @ORM\Entity
+ */
 class Produit
 {
-    
+    /**
+     * @var int
+     *
+     * @ORM\Column(name="id", type="integer", nullable=false)
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="IDENTITY")
+     */
+    private $id;
 
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="Nomprod", type="string", length=30, nullable=false)
+     */
+    private $nomprod;
 
-    #[ORM\Column]
-    #[Assert\NotBlank(message: "Le nom du produit ne peut pas être vide.")]
-    #[Assert\Length(max: 30, maxMessage: "Le nom du produit ne peut pas dépasser {{ limit }} caractères.")]
-    private ?string $nomprod = null;
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="cat", type="string", length=30, nullable=false)
+     */
+    private $cat;
 
-    #[ORM\Column]
-    private ?string $cat = null;
+    /**
+     * @var float
+     *
+     * @ORM\Column(name="prix", type="float", precision=10, scale=0, nullable=false)
+     */
+    private $prix;
 
-    #[ORM\Column]
-    #[Assert\NotBlank(message: "Le prix ne peut pas être vide.")]
-    #[Assert\GreaterThan(value: 0, message: "Le prix doit être supérieur à zéro.")]
-    private ?float $prix = null;
+    /**
+     * @var float
+     *
+     * @ORM\Column(name="qte", type="float", precision=10, scale=0, nullable=false)
+     */
+    private $qte;
 
-    #[ORM\Column]
-    #[Assert\NotBlank(message: "La quantité ne peut pas être vide.")]
-    #[Assert\GreaterThan(value: 0, message: "La quantité doit être supérieure à zéro.")]
-    private ?float $qte = null;
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="desc", type="date", nullable=false)
+     */
+    private $desc;
 
-    #[ORM\Column]
-    #[Assert\NotBlank(message: "La description ne peut pas être vide.")]
-    private ?string $descr = null;
+    /**
+     * @var bool
+     *
+     * @ORM\Column(name="status", type="boolean", nullable=false)
+     */
+    private $status;
 
-    #[ORM\Column]
-    private ?bool $status = null;
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="image", type="string", length=255, nullable=true)
+     */
+    private $image;
 
-    #[ORM\Column]
-    private ?string $image = null;
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    #[Gedmo\Timestampable(on: "create")]
-    private ?\DateTimeInterface $dateajout = null;
-
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    #[Gedmo\Timestampable(on: "update")]
-    private ?\DateTimeInterface $datemodif = null;
-
-    #[ORM\ManyToOne(inversedBy: 'produits')]
-    private ?User $user = null;
-
-    #[ORM\OneToMany(mappedBy: 'produit', targetEntity: Reclamation::class)]
-    private Collection $reclamations;
-
-
-    
-
-
-public function __construct()
-{
-    $this->reclamations = new ArrayCollection();
-}
-
-// #[ORM\OneToMany(mappedBy: 'produit', targetEntity: Reclamation::class)]
-// private Collection $reclamations;
-
-// public function __construct()
-// {
-//     $this->reclamations = new ArrayCollection();
-// }
-
+    /**
+     * @var int|null
+     *
+     * @ORM\Column(name="user_id", type="integer", nullable=true)
+     */
+    private $userId;
 
     public function getId(): ?int
     {
@@ -133,14 +131,14 @@ public function __construct()
         return $this;
     }
 
-    public function getDescr(): ?string
+    public function getDesc(): ?\DateTimeInterface
     {
-        return $this->descr;
+        return $this->desc;
     }
 
-    public function setDescr(string $descr): static
+    public function setDesc(\DateTimeInterface $desc): static
     {
-        $this->descr = $descr;
+        $this->desc = $desc;
 
         return $this;
     }
@@ -169,90 +167,17 @@ public function __construct()
         return $this;
     }
 
-   
-  
-
-    // /**
-    //  * @return Collection<int, Reclamation>
-    //  */
-    // public function getReclamations(): Collection
-    // {
-    //     return $this->reclamations;
-    // }
-
-    // public function addReclamation(Reclamation $reclamation): static
-    // {
-    //     if (!$this->reclamations->contains($reclamation)) {
-    //         $this->reclamations->add($reclamation);
-    //         $reclamation->setProduit($this);
-    //     }
-
-    //     return $this;
-    // }
-
-    // public function removeReclamation(Reclamation $reclamation): static
-    // {
-    //     if ($this->reclamations->removeElement($reclamation)) {
-    //         // set the owning side to null (unless already changed)
-    //         if ($reclamation->getProduit() === $this) {
-    //             $reclamation->setProduit(null);
-    //         }
-    //     }
-
-    //     return $this;
-    // }
-   
-    public function getDateajout(): ?\DateTimeInterface
+    public function getUserId(): ?int
     {
-        return $this->dateajout;
-    }
-  public function getDatemodif(): ?\DateTimeInterface
-    {
-        return $this->datemodif;
+        return $this->userId;
     }
 
-  public function getUser(): ?User
-  {
-      return $this->user;
-  }
+    public function setUserId(?int $userId): static
+    {
+        $this->userId = $userId;
 
-  public function setUser(?User $user): static
-  {
-      $this->user = $user;
-
-      return $this;
-  }
-
-  /**
-   * @return Collection<int, Reclamation>
-   */
-  public function getReclamations(): Collection
-  {
-      return $this->reclamations;
-  }
-
-  public function addReclamation(Reclamation $reclamation): static
-  {
-      if (!$this->reclamations->contains($reclamation)) {
-          $this->reclamations->add($reclamation);
-          $reclamation->setProduit($this);
-      }
-
-      return $this;
-  }
-
-  public function removeReclamation(Reclamation $reclamation): static
-  {
-      if ($this->reclamations->removeElement($reclamation)) {
-          // set the owning side to null (unless already changed)
-          if ($reclamation->getProduit() === $this) {
-              $reclamation->setProduit(null);
-          }
-      }
-
-      return $this;
-  }
-
+        return $this;
+    }
 
 
 }
